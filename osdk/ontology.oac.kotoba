@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-3900
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.siteremediationops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-3900")
+  (:iri-base "https://itonami.cloud/ns/site-remediation-ops#")
+
+  (class :site-remediation-ops/RemediationProgram
+    (:extends [:kotoba/Resource])
+    (:implements [:site-remediation-ops/DomainGovernedArtifact])
+    (:primary-key :site-remediation-ops/programId)
+    (:required [:site-remediation-ops/programId :site-remediation-ops/siteName :site-remediation-ops/isicCode :site-remediation-ops/status :site-remediation-ops/lastUpdated])
+    (:invariant "A RemediationProgram must always exist in exactly one phase at any given time, and phase transitions must follow the StateGraph order: intak")
+    (:meaning "governor"))
+
+  (class :site-remediation-ops/RemediationPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:site-remediation-ops/DomainGovernedArtifact])
+    (:primary-key :site-remediation-ops/phaseId)
+    (:required [:site-remediation-ops/phaseId :site-remediation-ops/phaseName :site-remediation-ops/enteredAt :site-remediation-ops/exitedAt :site-remediation-ops/isTerminal :site-remediation-ops/requiresApproval :site-remediation-ops/programId])
+    (:invariant "An AdvisoryRecommendation with isApproved=false must not be forwarded to GovernanceDecision; human-approval interrupt is mandatory before go")
+    (:meaning "advisor"))
+
+  (class :site-remediation-ops/AdvisoryRecommendation
+    (:extends [:kotoba/Resource])
+    (:implements [:site-remediation-ops/DomainGovernedArtifact])
+    (:primary-key :site-remediation-ops/recommendationId)
+    (:required [:site-remediation-ops/recommendationId :site-remediation-ops/advisoryText :site-remediation-ops/riskScore :site-remediation-ops/confidenceLevel :site-remediation-ops/generatedAt :site-remediation-ops/isApproved :site-remediation-ops/programId])
+    (:invariant "A GovernanceDecision with complianceFlag=false must trigger an escalation rather than a commit outcome, ensuring regulatory coordination con")
+    (:meaning "governor"))
+
+  (class :site-remediation-ops/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:site-remediation-ops/DomainGovernedArtifact])
+    (:primary-key :site-remediation-ops/decisionId)
+    (:required [:site-remediation-ops/decisionId :site-remediation-ops/decisionOutcome :site-remediation-ops/governorRationale :site-remediation-ops/decidedAt :site-remediation-ops/approvalRequired :site-remediation-ops/complianceFlag :site-remediation-ops/recommendationId])
+    (:invariant "An AuditLedgerEntry with isImmutable=true must never be modified or deleted after recording; append-only semantics are enforced for operatio")
+    (:meaning "audit-ledger"))
+
+  (class :site-remediation-ops/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:site-remediation-ops/DomainGovernedArtifact])
+    (:primary-key :site-remediation-ops/ledgerEntryId)
+    (:required [:site-remediation-ops/ledgerEntryId :site-remediation-ops/eventType :site-remediation-ops/eventPayload :site-remediation-ops/recordedAt :site-remediation-ops/operatorId :site-remediation-ops/isImmutable :site-remediation-ops/programId])
+    (:invariant "A WasteManagementCoordination with isBackOfficeOnly=false must be rejected, as this actor never directly controls excavation, treatment, or")
+    (:meaning "waste-management"))
+
+  (class :site-remediation-ops/WasteManagementCoordination
+    (:extends [:kotoba/Resource])
+    (:implements [:site-remediation-ops/DomainGovernedArtifact])
+    (:primary-key :site-remediation-ops/coordinationId)
+    (:required [:site-remediation-ops/coordinationId :site-remediation-ops/activityType :site-remediation-ops/volumeEstimate :site-remediation-ops/hazardClassification :site-remediation-ops/scheduledDate :site-remediation-ops/isBackOfficeOnly :site-remediation-ops/programId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A coordination record for waste management activities associated with the remediation program, tracking soil excavation, treatment, and disposal logistics without direct equipment"))
+
+  (relation :site-remediation-ops/programPhases
+    (:from :site-remediation-ops/RemediationProgram)
+    (:to :site-remediation-ops/RemediationPhase)
+    (:foreign-key :site-remediation-ops/programId))
+
+  (relation :site-remediation-ops/programAdvisories
+    (:from :site-remediation-ops/RemediationProgram)
+    (:to :site-remediation-ops/AdvisoryRecommendation)
+    (:foreign-key :site-remediation-ops/programId))
+
+  (relation :site-remediation-ops/advisoryGovernance
+    (:from :site-remediation-ops/AdvisoryRecommendation)
+    (:to :site-remediation-ops/GovernanceDecision)
+    (:foreign-key :site-remediation-ops/recommendationId))
+
+  (relation :site-remediation-ops/programAuditTrail
+    (:from :site-remediation-ops/RemediationProgram)
+    (:to :site-remediation-ops/AuditLedgerEntry)
+    (:foreign-key :site-remediation-ops/programId))
+
+  (relation :site-remediation-ops/programWasteCoordination
+    (:from :site-remediation-ops/RemediationProgram)
+    (:to :site-remediation-ops/WasteManagementCoordination)
+    (:foreign-key :site-remediation-ops/programId))
+
+  (action :site-remediation-ops/initiate-remediation-program
+    (:target :site-remediation-ops/RemediationProgram)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new remediation program record and transitions it to the intake phase, establishing the StateGraph pipeline for the contaminated site."))
+
+  (action :site-remediation-ops/generate-advisory-recommendation
+    (:target :site-remediation-ops/AdvisoryRecommendation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Invokes the RemediationOpsAdvisor to produce an advisory recommendation based on current program state, risk assessments, and historical data."))
+
+  (action :site-remediation-ops/execute-governance-decision
+    (:target :site-remediation-ops/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Processes the SiteRemediationOpsGovernor decision logic to produce a commit, hold, or escalate outcome, respecting human-approval interrupt constraints."))
+
+  (action :site-remediation-ops/record-audit-ledger-entry
+    (:target :site-remediation-ops/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit trail entry capturing state transitions, advisory outputs, or governance decisions for operational transparency."))
+
+  (action :site-remediation-ops/coordinate-waste-management-activity
+    (:target :site-remediation-ops/WasteManagementCoordination)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a waste management coordination record for back-office planning of excavation, treatment, transport, or disposal activities."))
+
+)
