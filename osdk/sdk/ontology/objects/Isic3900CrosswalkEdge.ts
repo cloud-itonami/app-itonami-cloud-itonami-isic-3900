@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RemediationPhase } from './RemediationPhase.js';
-import type { AdvisoryRecommendation } from './AdvisoryRecommendation.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
-import type { WasteManagementCoordination } from './WasteManagementCoordination.js';
+import type { Isic3900ConceptNode } from './Isic3900ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,34 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RemediationProgram {
+export namespace Isic3900CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isicCode'
-    | 'lastUpdated'
-    | 'programId'
-    | 'siteName'
-    | 'status'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly advisories: AdvisoryRecommendation.ObjectSet;
-    readonly auditEntries: AuditLedgerEntry.ObjectSet;
-    readonly phases: RemediationPhase.ObjectSet;
-    readonly wasteCoordinations: WasteManagementCoordination.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic3900ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -67,33 +82,33 @@ export namespace RemediationProgram {
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'MappingRelation'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProgramId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly programId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,35 +124,35 @@ export namespace RemediationProgram {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RemediationProgram, RemediationProgram.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3900CrosswalkEdge, Isic3900CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RemediationProgram.Props = keyof RemediationProgram.Props,
-  > = $Osdk.Instance<RemediationProgram, OPTIONS, K>;
+    K extends keyof Isic3900CrosswalkEdge.Props = keyof Isic3900CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic3900CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RemediationProgram.Props = keyof RemediationProgram.Props,
+    K extends keyof Isic3900CrosswalkEdge.Props = keyof Isic3900CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RemediationProgram extends $ObjectTypeDefinition {
+export interface Isic3900CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RemediationProgram';
-  primaryKeyApiName: 'programId';
+  apiName: 'Isic3900CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RemediationProgram.ObjectSet;
-    props: RemediationProgram.Props;
-    linksType: RemediationProgram.Links;
-    strictProps: RemediationProgram.StrictProps;
-    requiredProps: 'programId';
-    apiName: 'RemediationProgram';
-    description: 'A contaminated-site remediation program record that aggregates all operational phases, advisory decisions, and governance outcomes for a single site cleanup effort.';
-    displayName: 'Remediation Program';
+    objectSet: Isic3900CrosswalkEdge.ObjectSet;
+    props: Isic3900CrosswalkEdge.Props;
+    linksType: Isic3900CrosswalkEdge.Links;
+    strictProps: Isic3900CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic3900CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-3900 concepts to external registries.';
+    displayName: 'ISIC-3900 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -145,27 +160,42 @@ export interface RemediationProgram extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      advisories: $ObjectMetadata.Link<AdvisoryRecommendation, true>;
-      auditEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      phases: $ObjectMetadata.Link<RemediationPhase, true>;
-      wasteCoordinations: $ObjectMetadata.Link<WasteManagementCoordination, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic3900ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'programId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,33 +217,33 @@ export interface RemediationProgram extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'MappingRelation'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProgramId'
+       *   display name: 'RepositoryAnchorId'
        */
-      programId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteName'
+       *   display name: 'TargetConceptCode'
        */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'TargetSchemeCode'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,21 +257,21 @@ export interface RemediationProgram extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RemediationProgram';
+    rid: 'ri.Isic3900CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'programId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RemediationProgram = {
+export const Isic3900CrosswalkEdge = {
   type: 'object',
-  apiName: 'RemediationProgram',
+  apiName: 'Isic3900CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'programId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RemediationProgram',
+    rid: 'ri.Isic3900CrosswalkEdge',
   },
-} satisfies RemediationProgram & { internalDoNotUseMetadata: { rid: string } } as RemediationProgram;
+} satisfies Isic3900CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic3900CrosswalkEdge;
