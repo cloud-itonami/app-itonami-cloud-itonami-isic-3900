@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RemediationProgram } from './RemediationProgram.js';
+import type { Isic3900SchemeEntry } from './Isic3900SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WasteManagementCoordination {
+export namespace Isic3900Receipt {
   export type PropertyKeys =
-    | 'activityType'
-    | 'coordinationId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hazardClassification'
-    | 'isBackOfficeOnly'
-    | 'programId'
-    | 'scheduledDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'volumeEstimate';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly program: $SingleLinkAccessor<RemediationProgram>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic3900SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActivityType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activityType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CoordinationId'
-     */
-    readonly coordinationId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,27 +70,39 @@ export namespace WasteManagementCoordination {
     /**
      *   property status: active
      *
-     *   display name: 'HazardClassification'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hazardClassification: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsBackOfficeOnly'
+     *   display name: 'ReceiptId'
      */
-    readonly isBackOfficeOnly: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProgramId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly programId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledDate'
+     *   display name: 'RootCid'
      */
-    readonly scheduledDate: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace WasteManagementCoordination {
     /**
      *   property status: active
      *
-     *   display name: 'VolumeEstimate'
+     *   display name: 'VerifiedAt'
      */
-    readonly volumeEstimate: $PropType['double'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WasteManagementCoordination, WasteManagementCoordination.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3900Receipt, Isic3900Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WasteManagementCoordination.Props = keyof WasteManagementCoordination.Props,
-  > = $Osdk.Instance<WasteManagementCoordination, OPTIONS, K>;
+    K extends keyof Isic3900Receipt.Props = keyof Isic3900Receipt.Props,
+  > = $Osdk.Instance<Isic3900Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WasteManagementCoordination.Props = keyof WasteManagementCoordination.Props,
+    K extends keyof Isic3900Receipt.Props = keyof Isic3900Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WasteManagementCoordination extends $ObjectTypeDefinition {
+export interface Isic3900Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WasteManagementCoordination';
-  primaryKeyApiName: 'coordinationId';
+  apiName: 'Isic3900Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WasteManagementCoordination.ObjectSet;
-    props: WasteManagementCoordination.Props;
-    linksType: WasteManagementCoordination.Links;
-    strictProps: WasteManagementCoordination.StrictProps;
-    requiredProps: 'coordinationId';
-    apiName: 'WasteManagementCoordination';
-    description: 'A coordination record for waste management activities associated with the remediation program, tracking soil excavation, treatment, and disposal logistics without direct equipment';
-    displayName: 'Waste Management Coordination';
+    objectSet: Isic3900Receipt.ObjectSet;
+    props: Isic3900Receipt.Props;
+    linksType: Isic3900Receipt.Links;
+    strictProps: Isic3900Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic3900Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-3900.';
+    displayName: 'ISIC-3900 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,24 @@ export interface WasteManagementCoordination extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      program: $ObjectMetadata.Link<RemediationProgram, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic3900SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'coordinationId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActivityType'
+       *   display name: 'CanonicalTargetId'
        */
-      activityType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CoordinationId'
-       */
-      coordinationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,27 +205,39 @@ export interface WasteManagementCoordination extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HazardClassification'
+       *   display name: 'OntologyVerificationState'
        */
-      hazardClassification: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsBackOfficeOnly'
+       *   display name: 'ReceiptId'
        */
-      isBackOfficeOnly: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProgramId'
+       *   display name: 'RepositoryAnchorId'
        */
-      programId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledDate'
+       *   display name: 'RootCid'
        */
-      scheduledDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface WasteManagementCoordination extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VolumeEstimate'
+       *   display name: 'VerifiedAt'
        */
-      volumeEstimate: $PropertyDef<'double', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.WasteManagementCoordination';
+    rid: 'ri.Isic3900Receipt';
     status: 'ACTIVE';
-    titleProperty: 'coordinationId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WasteManagementCoordination = {
+export const Isic3900Receipt = {
   type: 'object',
-  apiName: 'WasteManagementCoordination',
+  apiName: 'Isic3900Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'coordinationId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WasteManagementCoordination',
+    rid: 'ri.Isic3900Receipt',
   },
-} satisfies WasteManagementCoordination & { internalDoNotUseMetadata: { rid: string } } as WasteManagementCoordination;
+} satisfies Isic3900Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic3900Receipt;
